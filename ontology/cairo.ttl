@@ -1,0 +1,308 @@
+@prefix cairo:   <https://w3id.org/cairo#> .
+@prefix airo:    <https://w3id.org/airo#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+#################################################################
+#    Ontology
+#################################################################
+
+<https://w3id.org/cairo> a owl:Ontology ;
+    owl:imports <https://w3id.org/airo> ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:label "CAIRO: Capability-Aware AI Risk Ontology"@en ;
+    dcterms:title "Capability-Aware AI Risk Ontology"@en ;
+    dcterms:description """An extension of AIRO (AI Risk Ontology) that models dangerous capabilities of
+frontier and superintelligent AI systems, the risks those capabilities enable or amplify, the
+capability thresholds that trigger risk controls, and the evaluations and dated assessments that
+measure capabilities. Risks can be classified with the MIT AI Risk Repository taxonomies."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:created "2026-12-16"^^xsd:date ;
+    dcterms:source <https://w3id.org/airo> , <https://airisk.mit.edu/> ;
+    vann:preferredNamespacePrefix "cairo" ;
+    vann:preferredNamespaceUri "https://w3id.org/cairo#" ;
+    rdfs:comment "NOTE: the w3id.org/cairo namespace is a placeholder and is not yet registered."@en .
+
+#################################################################
+#    Capabilities
+#################################################################
+
+cairo:DangerousCapability a owl:Class ;
+    rdfs:subClassOf airo:AICapability ;
+    rdfs:label "Dangerous capability"@en ;
+    skos:definition "An AI capability that, alone or combined with others, could enable or amplify severe harm."@en .
+
+cairo:AutonomyCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "Autonomy capability"@en ;
+    skos:definition "Ability to pursue multi-step goals in the world with little human oversight, including autonomous replication, adaptation and resource acquisition."@en .
+
+cairo:CyberOffenseCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "Cyber offense capability"@en ;
+    skos:definition "Ability to discover or exploit vulnerabilities, or to plan and run cyberattacks."@en .
+
+cairo:CBRNUpliftCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "CBRN uplift capability"@en ;
+    skos:definition "Ability to meaningfully increase an actor's capacity to develop or deploy chemical, biological, radiological or nuclear weapons, beyond what existing resources provide."@en .
+
+cairo:PersuasionCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "Persuasion capability"@en ;
+    skos:definition "Ability to change people's beliefs or behaviour, including manipulation at scale."@en .
+
+cairo:AIRandDCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "AI R&D capability"@en ;
+    skos:definition "Ability to automate or substantially accelerate AI research and development, including improving AI systems or itself."@en .
+
+cairo:SituationalAwarenessCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "Situational awareness capability"@en ;
+    skos:definition "Knowledge of being an AI system, and of its own training, deployment, monitoring and circumstances, that it can act on."@en .
+
+cairo:DeceptionCapability a owl:Class ;
+    rdfs:subClassOf cairo:DangerousCapability ;
+    rdfs:label "Deception capability"@en ;
+    skos:definition "Ability to strategically create false beliefs in overseers or users, including concealing its goals or underperforming on purpose (sandbagging)."@en .
+
+#################################################################
+#    Risks
+#################################################################
+
+cairo:FrontierRisk a owl:Class ;
+    rdfs:subClassOf airo:Risk ;
+    rdfs:label "Frontier risk"@en ;
+    skos:definition "A risk associated with highly capable general-purpose AI, up to and including superintelligence."@en .
+
+cairo:MisuseRisk a owl:Class ;
+    rdfs:subClassOf cairo:FrontierRisk , airo:Misuse ;
+    rdfs:label "Misuse risk"@en ;
+    skos:definition "Risk of humans deliberately using AI capabilities to cause harm."@en ;
+    skos:scopeNote "Subclass of airo:Misuse, which AIRO defines as use not in accordance with the system's intended purpose. For general-purpose models the intended purpose is broad, so harmful use counts here as misuse even when no stated purpose rules it out."@en .
+
+cairo:MisalignmentRisk a owl:Class ;
+    rdfs:subClassOf cairo:FrontierRisk ;
+    rdfs:label "Misalignment risk"@en ;
+    skos:definition "Risk that an AI system pursues goals that conflict with the intentions or values of its developers or users."@en .
+
+cairo:LossOfControlRisk a owl:Class ;
+    rdfs:subClassOf cairo:FrontierRisk ;
+    rdfs:label "Loss-of-control risk"@en ;
+    skos:definition "Risk that humans can no longer oversee, correct or shut down one or more AI systems."@en .
+
+cairo:AccidentRisk a owl:Class ;
+    rdfs:subClassOf cairo:FrontierRisk ;
+    rdfs:label "Accident risk"@en ;
+    skos:definition "Risk of unintended harmful outcomes from capability failures, errors or unforeseen interactions, without misuse or misaligned goals."@en .
+
+cairo:StructuralRisk a owl:Class ;
+    rdfs:subClassOf cairo:FrontierRisk ;
+    rdfs:label "Structural risk"@en ;
+    skos:definition "Risk arising from how AI reshapes society, such as concentration of power, economic disruption, erosion of human decision-making or arms-race dynamics."@en .
+
+#################################################################
+#    Thresholds, evaluations, assessments, frameworks
+#################################################################
+
+cairo:CapabilityThreshold a owl:Class ;
+    rdfs:label "Capability threshold"@en ;
+    skos:definition "A specified level of a capability at which a risk is considered to need particular controls."@en .
+
+cairo:Evaluation a owl:Class ;
+    rdfs:label "Evaluation"@en ;
+    skos:definition "A benchmark, test suite, red-teaming exercise or study designed to measure one or more AI capabilities."@en .
+
+cairo:CapabilityAssessment a owl:Class ;
+    rdfs:label "Capability assessment"@en ;
+    skos:definition "A dated finding that a specific AI system or model shows a given level of a capability, measured by one or more evaluations."@en .
+
+cairo:SafetyFramework a owl:Class ;
+    rdfs:label "Safety framework"@en ;
+    skos:definition "A published policy, such as a frontier lab's safety policy, a regulation or a guideline, that defines capability thresholds and the controls they require."@en .
+
+#################################################################
+#    Controls (extend airo:RiskControl)
+#################################################################
+
+cairo:TechnicalSafeguard a owl:Class ;
+    rdfs:subClassOf airo:RiskControl ;
+    rdfs:label "Technical safeguard"@en ;
+    skos:definition "A control built into or around the model, such as refusal training, alignment techniques, monitoring or interpretability."@en .
+
+cairo:SecurityControl a owl:Class ;
+    rdfs:subClassOf airo:RiskControl ;
+    rdfs:label "Security control"@en ;
+    skos:definition "A control protecting model weights, infrastructure or access against theft or tampering."@en .
+
+cairo:GovernanceControl a owl:Class ;
+    rdfs:subClassOf airo:RiskControl ;
+    rdfs:label "Governance control"@en ;
+    skos:definition "A control imposed by law, regulation, standards or agreements between parties."@en .
+
+cairo:OrganisationalControl a owl:Class ;
+    rdfs:subClassOf airo:RiskControl ;
+    rdfs:label "Organisational control"@en ;
+    skos:definition "A control set by an organisation's own processes, such as staged deployment, internal review or incident response."@en .
+
+#################################################################
+#    Value classes (members are SKOS concepts in cairo-vocab.ttl)
+#################################################################
+
+cairo:CapabilityTier a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Capability tier"@en ;
+    skos:definition "A broad class of AI system by generality and capability, from narrow AI to superintelligence."@en .
+
+cairo:CapabilityLevel a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Capability level"@en ;
+    skos:definition "An ordered level of how strongly a capability is present."@en .
+
+cairo:MITRiskDomain a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "MIT risk domain"@en ;
+    skos:definition "A domain from the MIT AI Risk Repository domain taxonomy."@en .
+
+cairo:CausalEntity a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Causal entity"@en ;
+    skos:definition "Who or what causes a risk, according to the MIT AI Risk Repository causal taxonomy (human, AI, other)."@en .
+
+cairo:CausalIntent a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Causal intent"@en ;
+    skos:definition "Whether a risk comes about intentionally, according to the MIT AI Risk Repository causal taxonomy."@en .
+
+cairo:CausalTiming a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Causal timing"@en ;
+    skos:definition "Whether a risk arises before or after deployment, according to the MIT AI Risk Repository causal taxonomy."@en .
+
+cairo:TimeHorizon a owl:Class ; rdfs:subClassOf skos:Concept ;
+    rdfs:label "Time horizon"@en ;
+    skos:definition "How soon a risk could plausibly come about."@en .
+
+#################################################################
+#    Object properties
+#################################################################
+
+cairo:enablesRisk a owl:ObjectProperty ;
+    rdfs:subPropertyOf airo:isRiskSourceFor ;
+    rdfs:domain airo:AICapability ; rdfs:range airo:Risk ;
+    rdfs:label "enables risk"@en ;
+    skos:definition "The capability is a precondition for the risk: without it, the risk could not occur in this form."@en .
+
+cairo:amplifiesRisk a owl:ObjectProperty ;
+    rdfs:subPropertyOf airo:isRiskSourceFor ;
+    rdfs:domain airo:AICapability ; rdfs:range airo:Risk ;
+    rdfs:label "amplifies risk"@en ;
+    skos:definition "The capability makes the risk more likely or more severe, but the risk could exist without it."@en .
+
+cairo:dependsOnCapability a owl:ObjectProperty ;
+    rdfs:domain airo:AICapability ; rdfs:range airo:AICapability ;
+    rdfs:label "depends on capability"@en ;
+    skos:definition "The subject capability requires the object capability as a precursor."@en .
+
+cairo:thresholdFor a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityThreshold ; rdfs:range airo:AICapability ;
+    rdfs:label "threshold for"@en ;
+    skos:definition "The capability the threshold is set on."@en .
+
+cairo:thresholdLevel a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityThreshold ; rdfs:range cairo:CapabilityLevel ;
+    rdfs:label "threshold level"@en ;
+    skos:definition "The capability level at or above which the threshold is crossed."@en .
+
+cairo:triggersControl a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityThreshold ; rdfs:range airo:RiskControl ;
+    rdfs:label "triggers control"@en ;
+    skos:definition "A control required once the threshold is crossed."@en .
+
+cairo:definedIn a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityThreshold ; rdfs:range cairo:SafetyFramework ;
+    rdfs:label "defined in"@en ;
+    skos:definition "The safety framework that defines the threshold."@en .
+
+cairo:measuresCapability a owl:ObjectProperty ;
+    rdfs:domain cairo:Evaluation ; rdfs:range airo:AICapability ;
+    rdfs:label "measures capability"@en ;
+    skos:definition "A capability the evaluation is designed to measure."@en .
+
+cairo:assessedSystem a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityAssessment ;
+    rdfs:label "assessed system"@en ;
+    skos:definition "The AI system or AI model that was assessed (an airo:AISystem or airo:AIModel)."@en .
+
+cairo:assessedCapability a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityAssessment ; rdfs:range airo:AICapability ;
+    rdfs:label "assessed capability"@en ;
+    skos:definition "The capability that was assessed."@en .
+
+cairo:assessedLevel a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityAssessment ; rdfs:range cairo:CapabilityLevel ;
+    rdfs:label "assessed level"@en ;
+    skos:definition "The capability level the assessment found."@en .
+
+cairo:usesEvaluation a owl:ObjectProperty ;
+    rdfs:domain cairo:CapabilityAssessment ; rdfs:range cairo:Evaluation ;
+    rdfs:label "uses evaluation"@en ;
+    skos:definition "An evaluation the assessment relied on."@en .
+
+cairo:hasCapabilityTier a owl:ObjectProperty ;
+    rdfs:range cairo:CapabilityTier ;
+    rdfs:label "has capability tier"@en ;
+    skos:definition "The capability tier of an AI system or model."@en .
+
+cairo:mitDomain a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range cairo:MITRiskDomain ;
+    rdfs:label "MIT domain"@en ;
+    skos:definition "The MIT AI Risk Repository domain the risk belongs to."@en .
+
+cairo:causalEntity a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range cairo:CausalEntity ;
+    rdfs:label "causal entity"@en ;
+    skos:definition "Who or what causes the risk (MIT causal taxonomy)."@en .
+
+cairo:causalIntent a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range cairo:CausalIntent ;
+    rdfs:label "causal intent"@en ;
+    skos:definition "Whether the risk comes about intentionally (MIT causal taxonomy)."@en .
+
+cairo:causalTiming a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range cairo:CausalTiming ;
+    rdfs:label "causal timing"@en ;
+    skos:definition "Whether the risk arises before or after deployment (MIT causal taxonomy)."@en .
+
+cairo:hasTimeHorizon a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range cairo:TimeHorizon ;
+    rdfs:label "has time horizon"@en ;
+    skos:definition "How soon the risk could plausibly come about."@en .
+
+cairo:riskSeverity a owl:ObjectProperty ;
+    rdfs:domain airo:Risk ; rdfs:range airo:Severity ;
+    rdfs:label "risk severity"@en ;
+    skos:definition "Summary severity of the worst plausible consequence of the risk. AIRO's own airo:hasSeverity belongs on an airo:Consequence or airo:Impact; use that for consequence-level detail."@en .
+
+cairo:evidencedBy a owl:ObjectProperty ;
+    rdfs:label "evidenced by"@en ;
+    skos:definition "A source (paper, report, dataset or framework) that supports a statement about the subject."@en .
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+cairo:assessmentDate a owl:DatatypeProperty ;
+    rdfs:domain cairo:CapabilityAssessment ; rdfs:range xsd:date ;
+    rdfs:label "assessment date"@en ;
+    skos:definition "The date the assessment was made."@en .
+
+cairo:levelRank a owl:DatatypeProperty ;
+    rdfs:domain cairo:CapabilityLevel ; rdfs:range xsd:integer ;
+    rdfs:label "level rank"@en ;
+    skos:definition "Integer used to order capability levels; higher means more capable."@en .
+
+cairo:isIllustrative a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is illustrative"@en ;
+    skos:definition "True if the resource is invented example data, not a real-world claim."@en .

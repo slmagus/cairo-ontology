@@ -1,0 +1,11 @@
+# CQ3: Which capabilities does each capability depend on, directly or indirectly,
+# and which risks does it enable?
+PREFIX cairo: <https://w3id.org/cairo#>
+PREFIX airo:  <https://w3id.org/airo#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?capability ?precursor ?enabledRisk WHERE {
+  ?capability cairo:dependsOnCapability+ ?precursor .
+  OPTIONAL { ?capability cairo:enablesRisk ?enabledRisk }
+}
+ORDER BY ?capability ?precursor

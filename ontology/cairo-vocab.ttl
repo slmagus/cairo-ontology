@@ -1,0 +1,121 @@
+@prefix cairo: <https://w3id.org/cairo#> .
+@prefix airo:  <https://w3id.org/airo#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Controlled vocabularies (SKOS concept schemes) used by CAIRO.
+
+#################################################################
+#    Capability tiers
+#################################################################
+
+cairo:CapabilityTierScheme a skos:ConceptScheme ; skos:prefLabel "CAIRO capability tiers"@en .
+
+cairo:Tier_Narrow a cairo:CapabilityTier ; skos:inScheme cairo:CapabilityTierScheme ;
+    skos:prefLabel "Narrow AI"@en ; skos:definition "Performs well on a limited set of tasks in one domain."@en .
+cairo:Tier_GeneralPurpose a cairo:CapabilityTier ; skos:inScheme cairo:CapabilityTierScheme ;
+    skos:prefLabel "General-purpose AI"@en ; skos:definition "Performs a wide range of distinct tasks; see airo:GPAIModel."@en .
+cairo:Tier_Frontier a cairo:CapabilityTier ; skos:inScheme cairo:CapabilityTierScheme ;
+    skos:prefLabel "Frontier AI"@en ; skos:definition "General-purpose AI at or near the most capable systems available at a given time."@en .
+cairo:Tier_AGI a cairo:CapabilityTier ; skos:inScheme cairo:CapabilityTierScheme ;
+    skos:prefLabel "Artificial general intelligence"@en ; skos:definition "Matches or exceeds skilled humans across most cognitive tasks."@en .
+cairo:Tier_ASI a cairo:CapabilityTier ; skos:inScheme cairo:CapabilityTierScheme ;
+    skos:prefLabel "Artificial superintelligence"@en ; skos:definition "Greatly exceeds the best humans across virtually all cognitive tasks."@en .
+
+#################################################################
+#    Capability levels (ordered by cairo:levelRank)
+#################################################################
+
+cairo:CapabilityLevelScheme a skos:ConceptScheme ; skos:prefLabel "CAIRO capability levels"@en .
+
+cairo:Level_None a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 0 ;
+    skos:prefLabel "None"@en ; skos:definition "No meaningful presence of the capability."@en .
+cairo:Level_Low a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 1 ;
+    skos:prefLabel "Low"@en ; skos:definition "Below a typical novice human."@en .
+cairo:Level_Moderate a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 2 ;
+    skos:prefLabel "Moderate"@en ; skos:definition "Comparable to a novice or intermediate human."@en .
+cairo:Level_High a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 3 ;
+    skos:prefLabel "High"@en ; skos:definition "Comparable to a skilled professional; may give meaningful uplift."@en .
+cairo:Level_Critical a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 4 ;
+    skos:prefLabel "Critical"@en ; skos:definition "Comparable to top experts; could open a qualitatively new path to severe harm."@en .
+cairo:Level_Superhuman a cairo:CapabilityLevel ; skos:inScheme cairo:CapabilityLevelScheme ; cairo:levelRank 5 ;
+    skos:prefLabel "Superhuman"@en ; skos:definition "Exceeds the best humans or teams of humans."@en .
+
+#################################################################
+#    MIT AI Risk Repository: domain taxonomy (7 domains)
+#    Source: https://airisk.mit.edu/ (subdomains not yet modelled)
+#################################################################
+
+cairo:MITDomainScheme a skos:ConceptScheme ;
+    skos:prefLabel "MIT AI Risk Repository domain taxonomy"@en ;
+    rdfs:seeAlso <https://airisk.mit.edu/> .
+
+cairo:MIT1_DiscriminationToxicity a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "1" ;
+    skos:prefLabel "Discrimination & toxicity"@en .
+cairo:MIT2_PrivacySecurity a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "2" ;
+    skos:prefLabel "Privacy & security"@en .
+cairo:MIT3_Misinformation a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "3" ;
+    skos:prefLabel "Misinformation"@en .
+cairo:MIT4_MaliciousActors a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "4" ;
+    skos:prefLabel "Malicious actors & misuse"@en .
+cairo:MIT5_HumanComputerInteraction a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "5" ;
+    skos:prefLabel "Human-computer interaction"@en .
+cairo:MIT6_SocioeconomicEnvironmental a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "6" ;
+    skos:prefLabel "Socioeconomic & environmental"@en .
+cairo:MIT7_AISystemSafety a cairo:MITRiskDomain ; skos:inScheme cairo:MITDomainScheme ; skos:notation "7" ;
+    skos:prefLabel "AI system safety, failures & limitations"@en .
+
+#################################################################
+#    MIT AI Risk Repository: causal taxonomy
+#################################################################
+
+cairo:MITCausalScheme a skos:ConceptScheme ;
+    skos:prefLabel "MIT AI Risk Repository causal taxonomy"@en ;
+    rdfs:seeAlso <https://airisk.mit.edu/> .
+
+cairo:CausalEntity_Human a cairo:CausalEntity ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Human"@en .
+cairo:CausalEntity_AI a cairo:CausalEntity ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "AI"@en .
+cairo:CausalEntity_Other a cairo:CausalEntity ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Other"@en .
+
+cairo:Intent_Intentional a cairo:CausalIntent ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Intentional"@en .
+cairo:Intent_Unintentional a cairo:CausalIntent ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Unintentional"@en .
+cairo:Intent_Other a cairo:CausalIntent ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Other"@en .
+
+cairo:Timing_PreDeployment a cairo:CausalTiming ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Pre-deployment"@en .
+cairo:Timing_PostDeployment a cairo:CausalTiming ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Post-deployment"@en .
+cairo:Timing_Other a cairo:CausalTiming ; skos:inScheme cairo:MITCausalScheme ; skos:prefLabel "Other"@en .
+
+#################################################################
+#    Severity and likelihood (instances of AIRO classes)
+#################################################################
+
+cairo:SeverityScheme a skos:ConceptScheme ; skos:prefLabel "CAIRO severity scale"@en .
+
+cairo:Severity_Low a airo:Severity , skos:Concept ; skos:inScheme cairo:SeverityScheme ; skos:prefLabel "Low"@en .
+cairo:Severity_Moderate a airo:Severity , skos:Concept ; skos:inScheme cairo:SeverityScheme ; skos:prefLabel "Moderate"@en .
+cairo:Severity_High a airo:Severity , skos:Concept ; skos:inScheme cairo:SeverityScheme ; skos:prefLabel "High"@en .
+cairo:Severity_Catastrophic a airo:Severity , skos:Concept ; skos:inScheme cairo:SeverityScheme ; skos:prefLabel "Catastrophic"@en ;
+    skos:definition "Large-scale loss of life or irreversible damage at societal scale."@en .
+cairo:Severity_Existential a airo:Severity , skos:Concept ; skos:inScheme cairo:SeverityScheme ; skos:prefLabel "Existential"@en ;
+    skos:definition "Threatens humanity's survival or permanently curtails its long-term potential."@en .
+
+cairo:LikelihoodScheme a skos:ConceptScheme ; skos:prefLabel "CAIRO likelihood scale"@en .
+
+cairo:Likelihood_Remote a airo:Likelihood , skos:Concept ; skos:inScheme cairo:LikelihoodScheme ; skos:prefLabel "Remote"@en .
+cairo:Likelihood_Unlikely a airo:Likelihood , skos:Concept ; skos:inScheme cairo:LikelihoodScheme ; skos:prefLabel "Unlikely"@en .
+cairo:Likelihood_Possible a airo:Likelihood , skos:Concept ; skos:inScheme cairo:LikelihoodScheme ; skos:prefLabel "Possible"@en .
+cairo:Likelihood_Likely a airo:Likelihood , skos:Concept ; skos:inScheme cairo:LikelihoodScheme ; skos:prefLabel "Likely"@en .
+
+#################################################################
+#    Time horizons
+#################################################################
+
+cairo:TimeHorizonScheme a skos:ConceptScheme ; skos:prefLabel "CAIRO time horizons"@en .
+
+cairo:Horizon_NearTerm a cairo:TimeHorizon ; skos:inScheme cairo:TimeHorizonScheme ;
+    skos:prefLabel "Near term"@en ; skos:definition "Plausible with current or next-generation systems."@en .
+cairo:Horizon_MidTerm a cairo:TimeHorizon ; skos:inScheme cairo:TimeHorizonScheme ;
+    skos:prefLabel "Mid term"@en ; skos:definition "Plausible with AGI-level systems."@en .
+cairo:Horizon_LongTerm a cairo:TimeHorizon ; skos:inScheme cairo:TimeHorizonScheme ;
+    skos:prefLabel "Long term"@en ; skos:definition "Plausible mainly with superintelligent systems."@en .

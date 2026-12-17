@@ -1,0 +1,19 @@
+# CQ4: Which systems have an assessment at or above a capability threshold,
+# and which controls does that trigger?
+PREFIX cairo: <https://w3id.org/cairo#>
+PREFIX airo:  <https://w3id.org/airo#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?system ?threshold ?assessment ?date (GROUP_CONCAT(DISTINCT STR(?control); separator=" ") AS ?controls) WHERE {
+  ?assessment a cairo:CapabilityAssessment ;
+      cairo:assessedSystem ?system ; cairo:assessedCapability ?capability ;
+      cairo:assessedLevel ?level ; cairo:assessmentDate ?date .
+  ?threshold a cairo:CapabilityThreshold ;
+      cairo:thresholdFor ?capability ; cairo:thresholdLevel ?thresholdLevel .
+  ?level cairo:levelRank ?rank .
+  ?thresholdLevel cairo:levelRank ?thresholdRank .
+  FILTER (?rank >= ?thresholdRank)
+  OPTIONAL { ?threshold cairo:triggersControl ?control }
+}
+GROUP BY ?system ?threshold ?assessment ?date
+ORDER BY ?system ?threshold

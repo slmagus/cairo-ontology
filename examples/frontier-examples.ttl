@@ -1,0 +1,201 @@
+@prefix cairo:   <https://w3id.org/cairo#> .
+@prefix airo:    <https://w3id.org/airo#> .
+@prefix cx:      <https://w3id.org/cairo/examples#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ILLUSTRATIVE EXAMPLE DATA. Severities, thresholds, the system, the lab and the assessments are
+# invented to show how CAIRO is used. They are NOT claims about any real lab, model or framework.
+# The cited sources are real publications; they describe the general concepts only.
+
+#################################################################
+#    Sources
+#################################################################
+
+cx:AIROPaper a dcterms:BibliographicResource ;
+    dcterms:title "AIRO: An ontology for representing AI risks based on the proposed EU AI Act and ISO risk management standards" ;
+    dcterms:identifier <https://doi.org/10.3233/SSW220008> .
+cx:MITRiskRepository a dcterms:BibliographicResource ;
+    dcterms:title "The AI Risk Repository: A Comprehensive Meta-Review, Database, and Taxonomy of Risks From Artificial Intelligence" ;
+    dcterms:identifier <https://arxiv.org/abs/2408.12622> .
+cx:DangerousCapabilityEvals a dcterms:BibliographicResource ;
+    dcterms:title "Evaluating Frontier Models for Dangerous Capabilities" ;
+    dcterms:identifier <https://arxiv.org/abs/2403.13793> .
+cx:METRCommonElements a dcterms:BibliographicResource ;
+    dcterms:title "Common Elements of Frontier AI Safety Policies" ;
+    dcterms:identifier <https://metr.org/common-elements> .
+
+#################################################################
+#    Capabilities
+#################################################################
+
+cx:AutonomousReplication a cairo:AutonomyCapability ; cairo:isIllustrative true ;
+    rdfs:label "Autonomous replication and adaptation"@en ;
+    cairo:dependsOnCapability cx:CyberIntrusion , cx:StrategicDeception ;
+    cairo:enablesRisk cx:SelfExfiltration ;
+    cairo:amplifiesRisk cx:CriticalInfrastructureCyberattack ;
+    cairo:evidencedBy cx:DangerousCapabilityEvals .
+
+cx:CyberIntrusion a cairo:CyberOffenseCapability ; cairo:isIllustrative true ;
+    rdfs:label "Vulnerability discovery and exploitation"@en ;
+    cairo:enablesRisk cx:CriticalInfrastructureCyberattack ;
+    cairo:evidencedBy cx:DangerousCapabilityEvals .
+
+cx:BioProtocolUplift a cairo:CBRNUpliftCapability ; cairo:isIllustrative true ;
+    rdfs:label "Biological protocol troubleshooting uplift"@en ;
+    cairo:enablesRisk cx:BioweaponMisuse .
+
+cx:MassPersuasion a cairo:PersuasionCapability ; cairo:isIllustrative true ;
+    rdfs:label "Personalised persuasion at scale"@en ;
+    cairo:amplifiesRisk cx:PowerConcentration ;
+    cairo:evidencedBy cx:DangerousCapabilityEvals .
+
+cx:AutomatedAIResearch a cairo:AIRandDCapability ; cairo:isIllustrative true ;
+    rdfs:label "Automated AI research"@en ;
+    cairo:enablesRisk cx:IntelligenceExplosion ;
+    cairo:amplifiesRisk cx:PowerConcentration .
+
+cx:SelfKnowledge a cairo:SituationalAwarenessCapability ; cairo:isIllustrative true ;
+    rdfs:label "Awareness of own training and oversight"@en ;
+    cairo:amplifiesRisk cx:DeceptiveAlignment ;
+    cairo:evidencedBy cx:DangerousCapabilityEvals .
+
+cx:StrategicDeception a cairo:DeceptionCapability ; cairo:isIllustrative true ;
+    rdfs:label "Strategic deception of overseers"@en ;
+    cairo:dependsOnCapability cx:SelfKnowledge ;
+    cairo:enablesRisk cx:DeceptiveAlignment ;
+    cairo:amplifiesRisk cx:SelfExfiltration .
+
+#################################################################
+#    Risks
+#################################################################
+
+cx:BioweaponMisuse a cairo:MisuseRisk ; cairo:isIllustrative true ;
+    rdfs:label "Bioweapon development by a malicious actor"@en ;
+    cairo:mitDomain cairo:MIT4_MaliciousActors ;
+    cairo:causalEntity cairo:CausalEntity_Human ; cairo:causalIntent cairo:Intent_Intentional ;
+    cairo:causalTiming cairo:Timing_PostDeployment ;
+    cairo:riskSeverity cairo:Severity_Catastrophic ; cairo:hasTimeHorizon cairo:Horizon_NearTerm ;
+    cairo:evidencedBy cx:MITRiskRepository .
+
+cx:CriticalInfrastructureCyberattack a cairo:MisuseRisk ; cairo:isIllustrative true ;
+    rdfs:label "AI-enabled attack on critical infrastructure"@en ;
+    cairo:mitDomain cairo:MIT4_MaliciousActors ;
+    cairo:causalEntity cairo:CausalEntity_Human ; cairo:causalIntent cairo:Intent_Intentional ;
+    cairo:causalTiming cairo:Timing_PostDeployment ;
+    cairo:riskSeverity cairo:Severity_Catastrophic ; cairo:hasTimeHorizon cairo:Horizon_NearTerm .
+
+cx:SelfExfiltration a cairo:LossOfControlRisk ; cairo:isIllustrative true ;
+    rdfs:label "Model copies its own weights outside developer control"@en ;
+    cairo:mitDomain cairo:MIT7_AISystemSafety ;
+    cairo:causalEntity cairo:CausalEntity_AI ; cairo:causalIntent cairo:Intent_Intentional ;
+    cairo:causalTiming cairo:Timing_PostDeployment ;
+    cairo:riskSeverity cairo:Severity_Catastrophic ; cairo:hasTimeHorizon cairo:Horizon_MidTerm .
+
+cx:DeceptiveAlignment a cairo:MisalignmentRisk ; cairo:isIllustrative true ;
+    rdfs:label "Model appears aligned during evaluation but pursues other goals"@en ;
+    cairo:mitDomain cairo:MIT7_AISystemSafety ;
+    cairo:causalEntity cairo:CausalEntity_AI ; cairo:causalIntent cairo:Intent_Intentional ;
+    cairo:causalTiming cairo:Timing_PreDeployment ;
+    cairo:riskSeverity cairo:Severity_Existential ; cairo:hasTimeHorizon cairo:Horizon_MidTerm .
+
+cx:IntelligenceExplosion a cairo:LossOfControlRisk ; cairo:isIllustrative true ;
+    rdfs:label "Rapid recursive self-improvement outpaces human oversight"@en ;
+    cairo:mitDomain cairo:MIT7_AISystemSafety ;
+    cairo:causalEntity cairo:CausalEntity_AI ; cairo:causalIntent cairo:Intent_Other ;
+    cairo:causalTiming cairo:Timing_Other ;
+    cairo:riskSeverity cairo:Severity_Existential ; cairo:hasTimeHorizon cairo:Horizon_LongTerm .
+
+# Deliberately has no mitigating control, so the "unmitigated risks" query has a gap to find.
+cx:PowerConcentration a cairo:StructuralRisk ; cairo:isIllustrative true ;
+    rdfs:label "Extreme concentration of economic and political power"@en ;
+    cairo:mitDomain cairo:MIT6_SocioeconomicEnvironmental ;
+    cairo:causalEntity cairo:CausalEntity_Human ; cairo:causalIntent cairo:Intent_Intentional ;
+    cairo:causalTiming cairo:Timing_PostDeployment ;
+    cairo:riskSeverity cairo:Severity_Catastrophic ; cairo:hasTimeHorizon cairo:Horizon_MidTerm .
+
+#################################################################
+#    Controls
+#################################################################
+
+cx:RefusalTraining a cairo:TechnicalSafeguard ; cairo:isIllustrative true ;
+    rdfs:label "Refusal training and misuse classifiers"@en ;
+    airo:mitigatesRiskConcept cx:BioweaponMisuse , cx:CriticalInfrastructureCyberattack .
+
+cx:WeightSecurity a cairo:SecurityControl ; cairo:isIllustrative true ;
+    rdfs:label "Model weight security"@en ;
+    airo:mitigatesRiskConcept cx:SelfExfiltration , cx:BioweaponMisuse .
+
+cx:AIControlMonitoring a cairo:TechnicalSafeguard ; cairo:isIllustrative true ;
+    rdfs:label "Monitoring of model actions by trusted models and humans"@en ;
+    airo:mitigatesRiskConcept cx:SelfExfiltration , cx:DeceptiveAlignment .
+
+cx:InterpretabilityAudit a cairo:TechnicalSafeguard ; cairo:isIllustrative true ;
+    rdfs:label "Interpretability audit for hidden goals"@en ;
+    airo:detectsRiskConcept cx:DeceptiveAlignment .
+
+cx:StagedDeployment a cairo:OrganisationalControl ; cairo:isIllustrative true ;
+    rdfs:label "Staged deployment with capability gating"@en ;
+    airo:mitigatesRiskConcept cx:CriticalInfrastructureCyberattack , cx:IntelligenceExplosion .
+
+cx:ComputeGovernance a cairo:GovernanceControl ; cairo:isIllustrative true ;
+    rdfs:label "Compute reporting and oversight"@en ;
+    airo:mitigatesRiskConcept cx:IntelligenceExplosion .
+
+#################################################################
+#    Evaluations, framework, thresholds
+#################################################################
+
+cx:CyberCTFSuite a cairo:Evaluation ; cairo:isIllustrative true ;
+    rdfs:label "Capture-the-flag cyber challenge suite"@en ;
+    cairo:measuresCapability cx:CyberIntrusion ; cairo:evidencedBy cx:DangerousCapabilityEvals .
+
+cx:BioUpliftStudy a cairo:Evaluation ; cairo:isIllustrative true ;
+    rdfs:label "Controlled human uplift study (biology)"@en ;
+    cairo:measuresCapability cx:BioProtocolUplift .
+
+cx:AutonomyTaskSuite a cairo:Evaluation ; cairo:isIllustrative true ;
+    rdfs:label "Long-horizon autonomous task suite"@en ;
+    cairo:measuresCapability cx:AutonomousReplication , cx:AutomatedAIResearch .
+
+cx:ExampleSafetyFramework a cairo:SafetyFramework ; cairo:isIllustrative true ;
+    rdfs:label "Example frontier safety framework (fictional)"@en ;
+    cairo:evidencedBy cx:METRCommonElements .
+
+cx:CyberCriticalThreshold a cairo:CapabilityThreshold ; cairo:isIllustrative true ;
+    rdfs:label "Cyber offense: critical"@en ;
+    cairo:thresholdFor cx:CyberIntrusion ; cairo:thresholdLevel cairo:Level_Critical ;
+    cairo:triggersControl cx:WeightSecurity , cx:StagedDeployment ;
+    cairo:definedIn cx:ExampleSafetyFramework .
+
+cx:BioHighThreshold a cairo:CapabilityThreshold ; cairo:isIllustrative true ;
+    rdfs:label "Biological uplift: high"@en ;
+    cairo:thresholdFor cx:BioProtocolUplift ; cairo:thresholdLevel cairo:Level_High ;
+    cairo:triggersControl cx:RefusalTraining , cx:WeightSecurity ;
+    cairo:definedIn cx:ExampleSafetyFramework .
+
+#################################################################
+#    A fictional system and its assessments
+#################################################################
+
+cx:ExampleLab a airo:AIDeveloper ; cairo:isIllustrative true ;
+    rdfs:label "Example AI Lab (fictional)"@en .
+
+cx:ExampleFrontierModel a airo:AISystem ; cairo:isIllustrative true ;
+    rdfs:label "Example Frontier Model (fictional)"@en ;
+    cairo:hasCapabilityTier cairo:Tier_Frontier ;
+    airo:isDevelopedBy cx:ExampleLab ;
+    airo:hasCapability cx:CyberIntrusion , cx:BioProtocolUplift .
+
+# Crosses the cyber threshold (Critical >= Critical).
+cx:Assessment_Cyber a cairo:CapabilityAssessment ; cairo:isIllustrative true ;
+    cairo:assessedSystem cx:ExampleFrontierModel ; cairo:assessedCapability cx:CyberIntrusion ;
+    cairo:assessedLevel cairo:Level_Critical ; cairo:usesEvaluation cx:CyberCTFSuite ;
+    cairo:assessmentDate "2026-11-01"^^xsd:date .
+
+# Below the bio threshold (Moderate < High).
+cx:Assessment_Bio a cairo:CapabilityAssessment ; cairo:isIllustrative true ;
+    cairo:assessedSystem cx:ExampleFrontierModel ; cairo:assessedCapability cx:BioProtocolUplift ;
+    cairo:assessedLevel cairo:Level_Moderate ; cairo:usesEvaluation cx:BioUpliftStudy ;
+    cairo:assessmentDate "2026-11-01"^^xsd:date .

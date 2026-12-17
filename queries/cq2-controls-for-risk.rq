@@ -1,0 +1,11 @@
+# CQ2: Which controls mitigate or detect each risk?
+PREFIX cairo: <https://w3id.org/cairo#>
+PREFIX airo:  <https://w3id.org/airo#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?risk ?control ?how ?controlType WHERE {
+  VALUES ?how { airo:mitigatesRiskConcept airo:detectsRiskConcept }
+  ?control ?how ?risk ; a ?controlType .
+  ?controlType rdfs:subClassOf* airo:RiskControl .
+}
+ORDER BY ?risk ?control

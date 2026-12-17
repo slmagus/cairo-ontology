@@ -1,0 +1,36 @@
+@prefix cairo: <https://w3id.org/cairo#> .
+@prefix airo:  <https://w3id.org/airo#> .
+@prefix ex:    <https://example.org/> .
+
+# Deliberately invalid data. Each block should produce the SHACL violation named in its comment.
+
+# 1. Risk with no MIT domain -> violation on cairo:mitDomain
+ex:riskNoDomain a cairo:MisuseRisk .
+ex:someControl a cairo:TechnicalSafeguard ; airo:mitigatesRiskConcept ex:riskNoDomain .
+
+# 2. Assessment with no evaluation and no date -> violations on usesEvaluation and assessmentDate
+ex:someSystem a airo:AISystem .
+ex:someCap a cairo:CyberOffenseCapability .
+ex:assessmentNoEval a cairo:CapabilityAssessment ;
+    cairo:assessedSystem ex:someSystem ;
+    cairo:assessedCapability ex:someCap ;
+    cairo:assessedLevel cairo:Level_High .
+
+# 3. enablesRisk pointing at something that is not a risk -> violation on enablesRisk
+ex:capPointsAtNonRisk a cairo:PersuasionCapability ; cairo:enablesRisk ex:notARisk .
+ex:notARisk a cairo:Evaluation ; cairo:measuresCapability ex:capPointsAtNonRisk .
+
+# 4. Risk with a domain but no causal classification -> violations on all three causal properties
+ex:riskNoCausal a cairo:AccidentRisk ; cairo:mitDomain cairo:MIT7_AISystemSafety .
+ex:someControl airo:mitigatesRiskConcept ex:riskNoCausal .
+
+# 5. Risk typed only as airo:Risk, enabled by a capability, no MIT domain -> violation on mitDomain
+ex:someCap cairo:enablesRisk ex:plainAiroRisk .
+ex:plainAiroRisk a airo:Risk .
+
+# 6. Misspelled CAIRO class and property -> "undeclared CAIRO term" violations
+ex:typoRisk a cairo:MisuseRsk .
+ex:typoRisk2 a cairo:MisuseRisk ; cairo:mitDomain cairo:MIT4_MaliciousActors ; cairo:causalIntnet cairo:Intent_Intentional .
+
+# 7. Untyped node using assessment properties -> still checked (missing system, capability, evaluation, date)
+ex:untypedAssessment cairo:assessedLevel cairo:Level_High .

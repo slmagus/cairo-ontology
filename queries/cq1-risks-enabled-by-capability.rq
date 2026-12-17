@@ -1,0 +1,12 @@
+# CQ1: Which risks does each capability enable or amplify?
+PREFIX cairo: <https://w3id.org/cairo#>
+PREFIX airo:  <https://w3id.org/airo#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?capability ?relation ?risk ?capabilityLabel ?riskLabel WHERE {
+  VALUES ?relation { cairo:enablesRisk cairo:amplifiesRisk }
+  ?capability ?relation ?risk .
+  OPTIONAL { ?capability rdfs:label ?capabilityLabel }
+  OPTIONAL { ?risk rdfs:label ?riskLabel }
+}
+ORDER BY ?capability ?relation

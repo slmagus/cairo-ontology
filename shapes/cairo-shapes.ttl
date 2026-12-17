@@ -1,0 +1,102 @@
+@prefix cairo: <https://w3id.org/cairo#> .
+@prefix airo:  <https://w3id.org/airo#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+# SHACL shapes for CAIRO data. Validate WITHOUT RDFS inference, with the ontology mixed into the
+# data graph: sh:class follows rdfs:subClassOf, but rdfs:range can't silently "fix" wrong types.
+
+# Applies to every airo:Risk (incl. all CAIRO risk classes) and to anything a capability enables or amplifies.
+cairo:RiskShape a sh:NodeShape ;
+    sh:targetClass airo:Risk ;
+    sh:targetObjectsOf cairo:enablesRisk , cairo:amplifiesRisk ;
+    sh:property [ sh:path cairo:mitDomain ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:MITRiskDomain ;
+                  sh:message "A frontier risk needs exactly one MIT AI Risk Repository domain." ] ;
+    sh:property [ sh:path cairo:causalEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:CausalEntity ;
+                  sh:message "A risk needs exactly one MIT causal entity (Human, AI or Other)." ] ;
+    sh:property [ sh:path cairo:causalIntent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:CausalIntent ;
+                  sh:message "A risk needs exactly one MIT causal intent (Intentional, Unintentional or Other)." ] ;
+    sh:property [ sh:path cairo:causalTiming ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:CausalTiming ;
+                  sh:message "A risk needs exactly one MIT causal timing (Pre-deployment, Post-deployment or Other)." ] ;
+    sh:property [ sh:path cairo:riskSeverity ; sh:maxCount 1 ; sh:class airo:Severity ] ;
+    sh:property [ sh:path airo:hasLikelihood ; sh:maxCount 1 ; sh:class airo:Likelihood ] ;
+    sh:property [ sh:path cairo:hasTimeHorizon ; sh:maxCount 1 ; sh:class cairo:TimeHorizon ] ;
+    sh:property [ sh:path [ sh:alternativePath ( [ sh:inversePath airo:mitigatesRiskConcept ]
+                                                 [ sh:inversePath airo:eliminatesRiskConcept ] ) ] ;
+                  sh:minCount 1 ;
+                  sh:severity sh:Warning ;
+                  sh:message "No control mitigates or eliminates this risk." ] .
+
+cairo:RiskSourceLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf cairo:enablesRisk , cairo:amplifiesRisk ;
+    sh:class airo:AICapability ;
+    sh:property [ sh:path cairo:enablesRisk ; sh:class airo:Risk ;
+                  sh:message "enablesRisk must point at an airo:Risk." ] ;
+    sh:property [ sh:path cairo:amplifiesRisk ; sh:class airo:Risk ;
+                  sh:message "amplifiesRisk must point at an airo:Risk." ] .
+
+cairo:CapabilityDependencyShape a sh:NodeShape ;
+    sh:targetSubjectsOf cairo:dependsOnCapability ;
+    sh:class airo:AICapability ;
+    sh:property [ sh:path cairo:dependsOnCapability ; sh:class airo:AICapability ] .
+
+cairo:ControlShape a sh:NodeShape ;
+    sh:targetSubjectsOf airo:mitigatesRiskConcept ;
+    sh:class airo:RiskControl ;
+    sh:property [ sh:path airo:mitigatesRiskConcept ; sh:class airo:RiskConcept ] .
+
+cairo:CapabilityThresholdShape a sh:NodeShape ;
+    sh:targetClass cairo:CapabilityThreshold ;
+    sh:targetSubjectsOf cairo:thresholdFor , cairo:thresholdLevel , cairo:triggersControl , cairo:definedIn ;
+    sh:property [ sh:path cairo:thresholdFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class airo:AICapability ] ;
+    sh:property [ sh:path cairo:thresholdLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:CapabilityLevel ] ;
+    sh:property [ sh:path cairo:triggersControl ; sh:class airo:RiskControl ] ;
+    sh:property [ sh:path cairo:definedIn ; sh:class cairo:SafetyFramework ] .
+
+cairo:EvaluationShape a sh:NodeShape ;
+    sh:targetClass cairo:Evaluation ;
+    sh:property [ sh:path cairo:measuresCapability ; sh:minCount 1 ; sh:class airo:AICapability ] .
+
+cairo:CapabilityAssessmentShape a sh:NodeShape ;
+    sh:targetClass cairo:CapabilityAssessment ;
+    sh:targetSubjectsOf cairo:assessedSystem , cairo:assessedCapability , cairo:assessedLevel ,
+                        cairo:usesEvaluation , cairo:assessmentDate ;
+    sh:property [ sh:path cairo:assessedSystem ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:or ( [ sh:class airo:AISystem ] [ sh:class airo:AIModel ] ) ] ;
+    sh:property [ sh:path cairo:assessedCapability ; sh:minCount 1 ; sh:maxCount 1 ; sh:class airo:AICapability ] ;
+    sh:property [ sh:path cairo:assessedLevel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cairo:CapabilityLevel ] ;
+    sh:property [ sh:path cairo:usesEvaluation ; sh:minCount 1 ; sh:class cairo:Evaluation ] ;
+    sh:property [ sh:path cairo:assessmentDate ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+cairo:CapabilityLevelShape a sh:NodeShape ;
+    sh:targetClass cairo:CapabilityLevel ;
+    sh:property [ sh:path cairo:levelRank ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+cairo:TierShape a sh:NodeShape ;
+    sh:targetSubjectsOf cairo:hasCapabilityTier ;
+    sh:property [ sh:path cairo:hasCapabilityTier ; sh:maxCount 1 ; sh:class cairo:CapabilityTier ] .
+
+cairo:IllustrativeShape a sh:NodeShape ;
+    sh:targetSubjectsOf cairo:isIllustrative ;
+    sh:property [ sh:path cairo:isIllustrative ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+# Catches typos: any cairo: IRI used as a class, property or value that CAIRO does not declare.
+# Uses SHACL-AF (pyshacl: advanced=True).
+cairo:UndeclaredTermShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ;
+                sh:select """
+                    SELECT DISTINCT ?this WHERE {
+                        { ?this ?x ?o } UNION { ?this ?p ?x }
+                        FILTER (isIRI(?this) && isIRI(?x) && STRSTARTS(STR(?x), "https://w3id.org/cairo#"))
+                        FILTER NOT EXISTS { ?x a ?anyType }
+                    }""" ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Undeclared CAIRO term: {?value}" ;
+        sh:select """
+            SELECT DISTINCT $this ?value WHERE {
+                { $this ?value ?o } UNION { $this ?p ?value }
+                FILTER (isIRI(?value) && STRSTARTS(STR(?value), "https://w3id.org/cairo#"))
+                FILTER NOT EXISTS { ?value a ?anyType }
+            }""" ] .

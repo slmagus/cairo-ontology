@@ -1,0 +1,11 @@
+# CQ5: Which frontier risks have no control that mitigates or eliminates them?
+PREFIX cairo: <https://w3id.org/cairo#>
+PREFIX airo:  <https://w3id.org/airo#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?risk ?riskLabel WHERE {
+  ?risk a ?type . ?type rdfs:subClassOf* cairo:FrontierRisk .
+  FILTER NOT EXISTS { ?control airo:mitigatesRiskConcept|airo:eliminatesRiskConcept ?risk }
+  OPTIONAL { ?risk rdfs:label ?riskLabel }
+}
+ORDER BY ?risk
