@@ -26,7 +26,7 @@ measure capabilities. Risks can be classified with the MIT AI Risk Repository ta
     dcterms:source <https://w3id.org/airo> , <https://airisk.mit.edu/> ;
     vann:preferredNamespacePrefix "cairo" ;
     vann:preferredNamespaceUri "https://w3id.org/cairo#" ;
-    rdfs:comment "NOTE: the w3id.org/cairo namespace is a placeholder and is not yet registered."@en .
+    rdfs:comment "NOTE: registration of the w3id.org/cairo namespace is pending (https://github.com/perma-id/w3id.org/pull/7566)."@en .
 
 #################################################################
 #    Capabilities

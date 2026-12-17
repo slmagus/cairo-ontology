@@ -8,10 +8,10 @@ amplify, the **thresholds** at which controls are required, and the **evaluation
 It extends [AIRO](https://w3id.org/airo) (the AI Risk Ontology, CC BY 4.0) rather than replacing
 it, and classifies risks with the [MIT AI Risk Repository](https://airisk.mit.edu/) taxonomies.
 
-> **Status:** v0.1.0 draft. The namespace `https://w3id.org/cairo#` is a **placeholder**. It is
-> not registered yet. Register it at [w3id.org](https://github.com/perma-id/w3id.org) (or change it)
-> before publishing. Note that a 2025 computer-vision paper also uses the acronym CAIRO
-> (arXiv 2504.16117).
+> **Status:** v0.1.0 draft. Registration of `https://w3id.org/cairo` is **pending**
+> ([perma-id/w3id.org#7566](https://github.com/perma-id/w3id.org/pull/7566)). Until it's merged,
+> use the files at <https://slmagus.github.io/cairo-ontology/>. Note that a 2025 computer-vision
+> paper also uses the acronym CAIRO (arXiv 2504.16117).
 
 ## Why
 
